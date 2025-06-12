@@ -10,6 +10,8 @@
 
 ## Usage
 
+### Direct Installation
+
 Configure your MCP client (such as Claude) to connect to the `receipt-mcp` server. Below is an example MCP configuration for Claude:
 
 ```json
@@ -27,6 +29,24 @@ Configure your MCP client (such as Claude) to connect to the `receipt-mcp` serve
 
 - Replace `/path/to/receipt-mcp` with the path to the `receipt-mcp` executable.
 - Set `PRINTER_ADDR` to the address of your networked receipt printer.
+
+### Docker Installation
+
+You can also run `receipt-mcp` using Docker. Here's an example configuration:
+
+```json
+{
+  "mcpServers": {
+    "print": {
+      "command": "docker",
+      "args": ["run", "--rm", "receipt-mcp"],
+      "env": {
+        "PRINTER_ADDR": "10.0.0.1:9100"
+      }
+    }
+  }
+}
+```
 
 Once configured, you can use the `print` tool from your MCP client to send text to the receipt printer.
 

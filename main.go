@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -18,16 +19,19 @@ type PrintArgs struct {
 }
 
 func main() {
-	// connect to printer
-	printer := receipt.NewPrinter(os.Getenv("PRINTER_ADDR"))
-
-	if err := printer.Connect(); err != nil {
-		panic(err)
-	}
-
 	// add tools
 	server := mcp.NewServer(stdio.NewStdioServerTransport())
 	if err := server.RegisterTool("print", "Print text to a receipt printer", func(ctx context.Context, args PrintArgs) (*mcp.ToolResponse, error) {
+		// connect to printer
+		printer := receipt.NewPrinter(os.Getenv("PRINTER_ADDR"))
+
+		if err := printer.Connect(); err != nil {
+			if errors.Is(err, receipt.ErrPrinterNotConnected) {
+			}
+			return nil, err
+		}
+		defer printer.Disconnect()
+
 		if err := printer.PrintWrappedln(args.Text); err != nil {
 			return nil, err
 		}
