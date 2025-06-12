@@ -87,3 +87,7 @@ changelog:
     exclude:
       - '^docs:'
       - '^deployments:'
+
+gitea_urls:
+  api: https://tyr.codes/api/v1/
+  download: https://tyr.codes
