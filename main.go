@@ -36,6 +36,10 @@ func main() {
 			return nil, err
 		}
 
+		if err := printer.Println("\n\n\n"); err != nil {
+			return nil, err
+		}
+
 		if err := printer.Cut(); err != nil {
 			return nil, err
 		}
