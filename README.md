@@ -7,6 +7,7 @@
 - Receives print commands over MCP.
 - Prints word-wrapped text to a receipt printer (48 characters wide).
 - Automatically cuts the receipt after printing.
+- Supports printing text with QR codes.
 
 ## Usage
 
@@ -48,5 +49,19 @@ You can also run `receipt-mcp` using Docker. Here's an example configuration:
 }
 ```
 
-Once configured, you can use the `print` tool from your MCP client to send text to the receipt printer.
+Once configured, you can use the following tools from your MCP client:
+
+- `print`: Print text to the receipt printer
+- `print_with_header`: Print text with a bolded header
+- `print_with_qr`: Print text with a QR code
+
+Example usage of `print_with_qr`:
+```json
+{
+  "text": "Scan this QR code to visit our website",
+  "qr": "https://example.com"
+}
+```
+
+The QR code will be printed below the text, and the receipt will be automatically cut after printing.
 
